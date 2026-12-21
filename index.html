@@ -3,46 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KALA — SERIES 01: WALL OF FAME</title>
+  <title>CAPSLOG — Official Store</title>
 
-  <!-- Google Fonts Fallback -->
+  <!-- 1. GANTI FONT GOOGLE DI SINI (Opsional) -->
+  <!-- Saat ini memakai Space Grotesk (judul) & Inter (teks isi) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Sedgwick+Ave+Display&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            accent: '#ff4d00',
-            amber: '#ffb703',
-            dark: '#0d0d0d',
-            card: '#161616',
-          },
-          fontFamily: {
-            graffiti: ['"More Than Life"', '"Sedgwick Ave Display"', 'cursive'],
-            sans: ['"Space Grotesk"', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
 
   <style>
-    /* Font Lokal: More Than Life */
+    /* =========================================
+       2. PENGATURAN FONT CUSTOM (UBAH DI SINI)
+       ========================================= */
+    /* Jika ingin pakai file font lokal (.woff2 / .ttf),
+       hapus tanda komentar /* ... */ di bawah ini dan samakan nama filenya: */
+    
     @font-face {
-      font-family: 'More Than Life';
-      src: url('MoreThanLife.woff2') format('woff2'),
+      font-family: 'CustomDisplay';
+      src: url('./nama-file-font-kamu.woff2') format('woff2'),
            url('MoreThanLife.ttf') format('truetype');
       font-weight: normal;
       font-style: normal;
       font-display: swap;
+    }
+    
+
+    :root {
+      /* Font untuk Logo, Judul Besar & Heading */
+      --font-display: 'Space Grotesk', sans-serif;
+      /* Font untuk Menu, Deskripsi, Harga & Tombol */
+      --font-body: 'Inter', sans-serif;
+
+      /* Palet Warna Opsi C — Gelap & Bold */
+      --bg-main: #0E0E0E;
+      --bg-surface: #151515;
+      --text-main: #F5F5F5;
+      --text-muted: #A1A1AA;
+      --border-subtle: rgba(245, 245, 245, 0.12);
     }
 
     html {
@@ -50,321 +53,315 @@
     }
 
     body {
-      background-color: #0d0d0d;
-      color: #f5f5f5;
-      font-family: 'Space Grotesk', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-body);
     }
 
-    /* Background Tembok Grafiti Hitam Putih */
-    .graffiti-wall-bw {
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    .border-subtle {
+      border-color: var(--border-subtle);
+    }
+
+    .hero-bg {
       background-image: linear-gradient(
           to bottom,
-          rgba(13, 13, 13, 0.55),
-          rgba(13, 13, 13, 0.85)
+          rgba(14, 14, 14, 0.55),
+          rgba(14, 14, 14, 0.85)
         ),
-        url('https://images.unsplash.com/photo-1551732998-9573f695fdbb?auto=format&fit=crop&w=1600&q=80');
+        url('https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1800&q=80');
       background-size: cover;
       background-position: center;
-      filter: grayscale(100%) contrast(1.25);
-    }
-
-    /* Foto produk tetap full color */
-    .img-full-color {
-      filter: none;
-    }
-
-    .street-shadow {
-      box-shadow: 6px 6px 0px #ff4d00;
-    }
-    .street-shadow-white {
-      box-shadow: 5px 5px 0px #ffffff;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-accent selection:text-white">
+<body class="antialiased selection:bg-[#F5F5F5] selection:text-[#0E0E0E]">
 
   <!-- NAVBAR -->
-  <header class="fixed top-0 left-0 right-0 z-40 bg-dark/85 backdrop-blur-md border-b border-white/15">
-    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-      <a href="#home" class="font-graffiti text-3xl tracking-wider text-white hover:text-accent transition">
-        KALA.
+  <header class="fixed top-0 left-0 right-0 z-40 bg-[#0E0E0E]/85 backdrop-blur-md border-b border-subtle">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#home" class="font-display text-lg md:text-xl font-bold tracking-[0.22em] uppercase text-[#F5F5F5]">
+        CAPSLOG
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold uppercase tracking-wider">
-        <a href="#koleksi" class="hover:text-accent transition">Series 01</a>
-        <a href="#tentang" class="hover:text-accent transition">Tentang</a>
+      <!-- Menu Navigasi (Gaya Editorial Calle de Larache) -->
+      <nav class="hidden md:flex items-center gap-8 text-[11px] font-medium tracking-[0.18em] uppercase text-[#A1A1AA]">
+        <a href="#home" class="hover:text-[#F5F5F5] transition">Home</a>
+        <a href="#new-arrivals" class="hover:text-[#F5F5F5] transition">New Arrivals</a>
+        <a href="#all-products" class="hover:text-[#F5F5F5] transition">All Products</a>
+        <a href="#community" class="hover:text-[#F5F5F5] transition">Community</a>
+        <a href="#about" class="hover:text-[#F5F5F5] transition">About</a>
       </nav>
 
-      <button
-        onclick="toggleCart()"
-        class="relative flex items-center gap-2 bg-accent hover:bg-orange-600 text-white font-bold text-sm px-4 py-2 border-2 border-white transition"
-      >
-        <span>KERANJANG</span>
-        <span
-          id="cart-count"
-          class="bg-amber text-dark text-xs font-extrabold px-2 py-0.5 rounded-full"
+      <!-- Kanan: Mata Uang & Keranjang -->
+      <div class="flex items-center gap-5 text-[11px] tracking-[0.18em] uppercase">
+        <span class="hidden sm:inline text-[#A1A1AA]">IDR</span>
+        <button
+          onclick="toggleCart()"
+          class="flex items-center gap-2 border border-[#F5F5F5]/30 hover:border-[#F5F5F5] px-3.5 py-1.5 transition"
         >
-          0
-        </span>
-      </button>
+          <span>Bag</span>
+          <span id="cart-count" class="text-[#F5F5F5] font-semibold">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- HERO SECTION (HANYA GRAFIITI & TEMBOK YANG HITAM PUTIH) -->
-  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
-    <!-- Layer Background Tembok Grafiti Hitam Putih -->
-    <div class="graffiti-wall-bw absolute inset-0 z-0"></div>
+  <!-- HERO SECTION -->
+  <section id="home" class="hero-bg relative min-h-screen flex items-end pb-20 pt-24 px-6">
+    <div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row md:items-end justify-between gap-8">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.28em] text-[#A1A1AA] mb-3">
+          Archive Collection 2026
+        </p>
+        <h1 class="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-[0.06em] uppercase leading-none text-[#F5F5F5]">
+          CAPSLOG
+        </h1>
+      </div>
 
-    <!-- Aksen Tetesan Cat Semprot Hitam Putih (SVG) -->
-    <svg
-      class="absolute top-16 left-0 w-full h-16 z-10 text-white opacity-90 pointer-events-none"
-      viewBox="0 0 1200 100"
-      preserveAspectRatio="none"
-      fill="currentColor"
-    >
-      <path d="M0,0 L1200,0 L1200,15 C1150,15 1140,60 1125,60 C1110,60 1105,15 1060,15 C1010,15 995,45 980,45 C965,45 960,15 900,15 C840,15 820,85 805,85 C790,85 785,15 700,15 C640,15 625,50 610,50 C595,50 590,15 510,15 C450,15 430,75 415,75 C400,75 395,15 300,15 C240,15 225,40 210,40 C195,40 190,15 110,15 C70,15 60,65 45,65 C30,65 25,15 0,15 Z" />
-    </svg>
-
-    <div class="relative z-20 max-w-4xl mx-auto px-5 text-center">
-      <p class="inline-block bg-white text-dark text-xs font-extrabold uppercase tracking-[0.25em] px-4 py-1.5 mb-5">
-        DROP EKSKLUSIF — HANYA 1 KOLEKSI
-      </p>
-
-      <h1 class="font-graffiti text-6xl sm:text-8xl md:text-9xl text-white drop-shadow-[0_6px_0_#000000] leading-none mb-4">
-        WALL OF FAME
-      </h1>
-
-      <p class="text-neutral-200 text-base sm:text-lg max-w-xl mx-auto mb-8 font-medium">
-        Kapsul streetwear pertama dari <strong class="text-white">KALA</strong>. Empat siluet kaos oversize berbahan Cotton Combed 24s dengan grafis terinspirasi dari tembok jalanan.
-      </p>
-
-      <a
-        href="#koleksi"
-        class="inline-block bg-accent hover:bg-orange-600 text-white font-extrabold uppercase tracking-wider px-8 py-4 border-2 border-white street-shadow-white transition transform hover:-translate-y-0.5"
-      >
-        Lihat Koleksi Baju
-      </a>
+      <div class="max-w-sm">
+        <p class="text-sm text-[#A1A1AA] leading-relaxed mb-6">
+          Siluet harian yang dirancang dengan presisi, kontras tenang, dan material pilihan untuk pergerakan kota.
+        </p>
+        <a
+          href="#new-arrivals"
+          class="inline-block bg-[#F5F5F5] text-[#0E0E0E] hover:bg-[#A1A1AA] text-[11px] font-semibold uppercase tracking-[0.22em] px-8 py-3.5 transition"
+        >
+          Shop Here
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- KOLEKSI TUNGGAL: SERIES 01 (FULL COLOR PRODUCTS) -->
-  <section id="koleksi" class="py-20 bg-dark border-t-4 border-white">
-    <div class="max-w-6xl mx-auto px-5">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+  <!-- NEW ARRIVALS -->
+  <section id="new-arrivals" class="py-24 px-6 border-t border-subtle">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex items-end justify-between mb-12">
         <div>
-          <span class="text-amber text-xs font-bold uppercase tracking-[0.2em]">Kapsul 01 / 01</span>
-          <h2 class="font-graffiti text-4xl sm:text-6xl text-white mt-1">
-            SERIES 01: WALL OF FAME
+          <p class="text-[11px] uppercase tracking-[0.25em] text-[#A1A1AA] mb-2">Release 01</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-wide uppercase">
+            New Arrivals
           </h2>
         </div>
-        <p class="text-neutral-400 text-sm max-w-sm">
-          Semua artikel diproduksi terbatas. Pilih ukuran (S–XL) lalu checkout langsung lewat WhatsApp.
-        </p>
+        <a href="#all-products" class="text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] hover:text-[#F5F5F5] border-b border-transparent hover:border-[#F5F5F5] pb-1 transition">
+          View All
+        </a>
       </div>
 
-      <!-- Grid Produk -->
-      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div id="new-arrivals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- Diisi otomatis oleh JavaScript -->
       </div>
     </div>
   </section>
 
-  <!-- TENTANG SINGKAT -->
-  <section id="tentang" class="py-16 bg-neutral-950 border-t border-white/10">
-    <div class="max-w-4xl mx-auto px-5 text-center">
-      <h3 class="font-graffiti text-3xl sm:text-4xl text-white mb-4">DARI TEMBOK KE KAIN</h3>
-      <p class="text-neutral-400 text-sm sm:text-base leading-relaxed">
-        Kami menjaga nuansa grafiti jalanan tetap mentah dalam hitam dan putih, sementara warna asli pakaian dan grafis menjadi pusat perhatian. Dibuat untuk kenyamanan harian dengan potongan boxy oversize yang tegas.
+  <!-- ALL PRODUCTS -->
+  <section id="all-products" class="py-24 px-6 bg-[#151515] border-t border-subtle">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.25em] text-[#A1A1AA] mb-2">Catalog</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-wide uppercase">
+            All Products
+          </h2>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div class="flex flex-wrap gap-2 text-[11px] uppercase tracking-[0.16em]">
+          <button onclick="filterProducts('all')" data-filter="all" class="filter-btn px-4 py-2 border border-[#F5F5F5] bg-[#F5F5F5] text-[#0E0E0E] transition">All</button>
+          <button onclick="filterProducts('tops')" data-filter="tops" class="filter-btn px-4 py-2 border border-subtle text-[#A1A1AA] hover:text-[#F5F5F5] transition">Tops</button>
+          <button onclick="filterProducts('outerwear')" data-filter="outerwear" class="filter-btn px-4 py-2 border border-subtle text-[#A1A1AA] hover:text-[#F5F5F5] transition">Outerwear</button>
+          <button onclick="filterProducts('objects')" data-filter="objects" class="filter-btn px-4 py-2 border border-subtle text-[#A1A1AA] hover:text-[#F5F5F5] transition">Objects</button>
+        </div>
+      </div>
+
+      <div id="all-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY / LOOKBOOK -->
+  <section id="community" class="py-24 px-6 border-t border-subtle">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-12">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-[#A1A1AA] mb-2">Visual Journal</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-wide uppercase">
+          Community
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="aspect-[3/4] overflow-hidden bg-[#151515]">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" alt="CAPSLOG Community 1" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700" />
+        </div>
+        <div class="aspect-[3/4] overflow-hidden bg-[#151515]">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="CAPSLOG Community 2" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700" />
+        </div>
+        <div class="aspect-[3/4] overflow-hidden bg-[#151515]">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="CAPSLOG Community 3" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-24 px-6 bg-[#151515] border-t border-subtle">
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="text-[11px] uppercase tracking-[0.25em] text-[#A1A1AA] mb-4">About</p>
+      <h2 class="font-display text-3xl sm:text-5xl font-semibold uppercase tracking-wide mb-6">
+        CAPSLOG
+      </h2>
+      <p class="text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
+        CAPSLOG adalah label pakaian dan objek keseharian yang berfokus pada potongan bersih, warna monokrom yang dalam, serta produksi dalam jumlah terbatas. Setiap rilisan dirancang untuk mudah dipadukan dan bertahan melampaui musim.
       </p>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="py-8 bg-dark border-t border-white/10 text-center text-xs text-neutral-500">
-    <p>&copy; 2026 KALA. Streetwear Capsule — Series 01.</p>
+  <footer class="py-10 px-6 border-t border-subtle bg-[#0E0E0E]">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.18em] text-[#A1A1AA]">
+      <span class="font-display text-[#F5F5F5] font-semibold">CAPSLOG</span>
+      <span>&copy; 2026 CAPSLOG. All Rights Reserved.</span>
+      <a href="#home" class="hover:text-[#F5F5F5] transition">Back to Top</a>
+    </div>
   </footer>
 
-  <!-- DRAWER KERANJANG BELANJA -->
-  <div
-    id="cart-overlay"
-    onclick="toggleCart()"
-    class="fixed inset-0 bg-black/70 z-50 hidden backdrop-blur-sm"
-  ></div>
+  <!-- DRAWER KERANJANG (BAG) -->
+  <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/75 z-50 hidden backdrop-blur-sm"></div>
 
   <aside
     id="cart-drawer"
-    class="fixed top-0 right-0 h-full w-full max-w-md bg-neutral-950 border-l-2 border-accent z-50 transform translate-x-full transition-transform duration-300 flex flex-col"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-[#0E0E0E] border-l border-subtle z-50 transform translate-x-full transition-transform duration-300 flex flex-col"
   >
-    <div class="p-5 border-b border-white/15 flex items-center justify-between">
-      <h3 class="font-graffiti text-2xl text-white">KERANJANG KAMU</h3>
-      <button
-        onclick="toggleCart()"
-        class="text-neutral-400 hover:text-white text-2xl leading-none font-bold"
-        aria-label="Tutup keranjang"
-      >
-        &times;
-      </button>
+    <div class="p-6 border-b border-subtle flex items-center justify-between">
+      <h3 class="font-display text-lg uppercase tracking-[0.18em]">Your Bag</h3>
+      <button onclick="toggleCart()" class="text-[#A1A1AA] hover:text-[#F5F5F5] text-2xl leading-none" aria-label="Tutup keranjang">&times;</button>
     </div>
 
-    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
-      <!-- Item keranjang dirender oleh JS -->
-    </div>
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
 
-    <div class="p-5 border-t border-white/15 bg-dark">
-      <div class="flex items-center justify-between mb-4">
-        <span class="text-sm uppercase tracking-wider text-neutral-400">Total</span>
-        <span id="cart-total" class="text-xl font-extrabold text-amber">Rp 0</span>
+    <div class="p-6 border-t border-subtle bg-[#151515]">
+      <div class="flex items-center justify-between mb-5 text-sm">
+        <span class="uppercase tracking-[0.18em] text-[#A1A1AA]">Subtotal</span>
+        <span id="cart-total" class="font-semibold text-[#F5F5F5]">Rp 0</span>
       </div>
       <button
         onclick="checkoutWhatsApp()"
-        class="w-full bg-accent hover:bg-orange-600 text-white font-extrabold uppercase tracking-wider py-3.5 border-2 border-white transition"
+        class="w-full bg-[#F5F5F5] text-[#0E0E0E] hover:bg-[#A1A1AA] text-[11px] font-semibold uppercase tracking-[0.22em] py-4 transition"
       >
-        Pesan via WhatsApp
+        Checkout via WhatsApp
       </button>
     </div>
   </aside>
 
   <!-- SCRIPT -->
   <script>
-    // Ganti dengan nomor WhatsApp bisnis kamu (format 628...)
+    // Ganti dengan nomor WhatsApp kamu (format 628...)
     const WHATSAPP_NUMBER = '6281234567890';
 
-    // Data 1 Koleksi (4 Artikel Kaos)
     const products = [
       {
-        id: 's01-orange-tag',
-        name: 'KALA Tagging Tee — Blaze',
-        price: 169000,
-        badge: 'STOK TERBATAS',
-        desc: 'Cotton Combed 24s boxy fit dengan sablon plastisol tebal.',
-        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80',
-      },
-      {
-        id: 's01-midnight-drop',
-        name: 'KALA Drip Tee — Charcoal',
-        price: 175000,
-        badge: 'BEST SELLER',
-        desc: 'Potongan oversize dengan detail grafis tetesan cat di punggung.',
+        id: 'cl-01',
+        name: 'Heavyweight Boxy Tee — Carbon',
+        category: 'tops',
+        price: 185000,
+        isNew: true,
         image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80',
       },
       {
-        id: 's01-urban-wash',
-        name: 'KALA Alley Tee — Cream',
-        price: 169000,
-        badge: 'BARU',
-        desc: 'Warna broken white hangat, ringan dan adem untuk harian.',
-        image: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=800&q=80',
+        id: 'cl-02',
+        name: 'Oversized Work Jacket — Slate',
+        category: 'outerwear',
+        price: 420000,
+        isNew: true,
+        image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80',
       },
       {
-        id: 's01-stencil-raw',
-        name: 'KALA Stencil Tee — Rust',
-        price: 179000,
-        badge: 'LIMITED',
-        desc: 'Edisi khusus aksen warna hangat dengan finishing vintage.',
-        image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80',
+        id: 'cl-03',
+        name: 'Essential Longsleeve — Bone',
+        category: 'tops',
+        price: 215000,
+        isNew: true,
+        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'cl-04',
+        name: 'Canvas Utility Tote — Obsidian',
+        category: 'objects',
+        price: 145000,
+        isNew: true,
+        image: 'https://images.unsplash.com/photo-1597484661643-2f5fef640dd1?auto=format&fit=crop&w=800&q=80',
       },
     ];
 
-    const sizes = ['S', 'M', 'L', 'XL'];
-    let selectedSizes = {};
     let cart = [];
 
     function formatRupiah(num) {
       return 'Rp ' + num.toLocaleString('id-ID');
     }
 
-    function renderProducts() {
-      const grid = document.getElementById('product-grid');
-      grid.innerHTML = products
-        .map((p) => {
-          if (!selectedSizes[p.id]) selectedSizes[p.id] = 'L';
-          return `
-          <div class="bg-card border-2 border-white/15 hover:border-accent transition flex flex-col group">
-            <div class="relative aspect-[4/5] overflow-hidden bg-neutral-900">
-              <img
-                src="${p.image}"
-                alt="${p.name}"
-                class="img-full-color w-full h-full object-cover group-hover:scale-105 transition duration-500"
-              />
-              <span class="absolute top-3 left-3 bg-amber text-dark text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1">
-                ${p.badge}
-              </span>
-            </div>
-
-            <div class="p-4 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 class="font-bold text-white text-base leading-snug">${p.name}</h3>
-                <p class="text-xs text-neutral-400 mt-1">${p.desc}</p>
-                <p class="text-accent font-extrabold text-lg mt-2">${formatRupiah(p.price)}</p>
-              </div>
-
-              <div class="mt-4">
-                <div class="flex items-center gap-1.5 mb-3">
-                  ${sizes
-                    .map(
-                      (s) => `
-                    <button
-                      onclick="selectSize('${p.id}', '${s}')"
-                      id="size-${p.id}-${s}"
-                      class="flex-1 text-xs font-bold py-1.5 border ${
-                        selectedSizes[p.id] === s
-                          ? 'bg-white text-dark border-white'
-                          : 'bg-transparent text-neutral-300 border-white/25 hover:border-white'
-                      } transition"
-                    >
-                      ${s}
-                    </button>
-                  `
-                    )
-                    .join('')}
-                </div>
-
-                <button
-                  onclick="addToCart('${p.id}')"
-                  class="w-full bg-accent hover:bg-orange-600 text-white font-bold text-xs uppercase tracking-wider py-2.5 border border-white transition"
-                >
-                  + Tambah ke Keranjang
-                </button>
-              </div>
-            </div>
+    function productCardHTML(p) {
+      return `
+        <div class="group flex flex-col">
+          <div class="aspect-[4/5] overflow-hidden bg-[#1A1A1A] mb-4">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
           </div>
-        `;
-        })
-        .join('');
+          <div class="flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA] mb-1">${p.category}</p>
+              <h3 class="text-sm font-medium text-[#F5F5F5]">${p.name}</h3>
+              <p class="text-sm text-[#A1A1AA] mt-1">${formatRupiah(p.price)}</p>
+            </div>
+            <button
+              onclick="addToCart('${p.id}')"
+              class="mt-4 w-full border border-[#F5F5F5]/25 hover:border-[#F5F5F5] hover:bg-[#F5F5F5] hover:text-[#0E0E0E] text-[10px] font-semibold uppercase tracking-[0.2em] py-2.5 transition"
+            >
+              Add to Bag
+            </button>
+          </div>
+        </div>
+      `;
     }
 
-    function selectSize(productId, size) {
-      selectedSizes[productId] = size;
-      sizes.forEach((s) => {
-        const btn = document.getElementById(`size-${productId}-${s}`);
-        if (!btn) return;
-        if (s === size) {
-          btn.className = 'flex-1 text-xs font-bold py-1.5 border bg-white text-dark border-white transition';
+    function renderInitial() {
+      const newArrivalsEl = document.getElementById('new-arrivals-grid');
+      newArrivalsEl.innerHTML = products.filter((p) => p.isNew).map(productCardHTML).join('');
+      filterProducts('all');
+    }
+
+    function filterProducts(category) {
+      const allEl = document.getElementById('all-products-grid');
+      const filtered = category === 'all' ? products : products.filter((p) => p.category === category);
+      allEl.innerHTML = filtered.map(productCardHTML).join('');
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        if (btn.dataset.filter === category) {
+          btn.className = 'filter-btn px-4 py-2 border border-[#F5F5F5] bg-[#F5F5F5] text-[#0E0E0E] transition';
         } else {
-          btn.className = 'flex-1 text-xs font-bold py-1.5 border bg-transparent text-neutral-300 border-white/25 hover:border-white transition';
+          btn.className = 'filter-btn px-4 py-2 border border-subtle text-[#A1A1AA] hover:text-[#F5F5F5] transition';
         }
       });
     }
 
     function addToCart(productId) {
       const product = products.find((p) => p.id === productId);
-      const size = selectedSizes[productId] || 'L';
-      const existing = cart.find((item) => item.id === productId && item.size === size);
-
+      const existing = cart.find((item) => item.id === productId);
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ ...product, size, qty: 1 });
+        cart.push({ ...product, qty: 1 });
       }
       updateCartUI();
       toggleCart(true);
     }
 
-    function changeQty(index, delta) {
-      cart[index].qty += delta;
-      if (cart[index].qty <= 0) {
-        cart.splice(index, 1);
-      }
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
       updateCartUI();
     }
 
@@ -373,38 +370,30 @@
       const itemsEl = document.getElementById('cart-items');
       const totalEl = document.getElementById('cart-total');
 
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-      countEl.textContent = totalQty;
-      totalEl.textContent = formatRupiah(totalPrice);
+      countEl.textContent = cart.reduce((s, i) => s + i.qty, 0);
+      totalEl.textContent = formatRupiah(cart.reduce((s, i) => s + i.price * i.qty, 0));
 
       if (cart.length === 0) {
-        itemsEl.innerHTML = `
-          <div class="text-center text-neutral-500 py-12 text-sm">
-            Keranjang masih kosong. Pilih kaos dari Series 01 terlebih dahulu.
-          </div>
-        `;
+        itemsEl.innerHTML = `<p class="text-sm text-[#A1A1AA] text-center py-12">Your bag is currently empty.</p>`;
         return;
       }
 
       itemsEl.innerHTML = cart
         .map(
           (item, idx) => `
-        <div class="flex gap-3 bg-card p-3 border border-white/10">
-          <img src="${item.image}" alt="${item.name}" class="w-16 h-20 object-cover img-full-color" />
-          <div class="flex-1">
-            <h4 class="text-sm font-bold text-white leading-tight">${item.name}</h4>
-            <p class="text-xs text-neutral-400 mt-0.5">Ukuran: <span class="text-white font-semibold">${item.size}</span></p>
-            <p class="text-xs text-amber font-bold mt-1">${formatRupiah(item.price)}</p>
-            <div class="flex items-center gap-2 mt-2">
-              <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 bg-white/10 hover:bg-white/20 text-white text-xs font-bold">-</button>
-              <span class="text-xs font-bold">${item.qty}</span>
-              <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 bg-white/10 hover:bg-white/20 text-white text-xs font-bold">+</button>
+          <div class="flex gap-4 border-b border-subtle pb-4">
+            <img src="${item.image}" alt="${item.name}" class="w-16 h-20 object-cover bg-[#151515]" />
+            <div class="flex-1">
+              <h4 class="text-xs font-medium text-[#F5F5F5]">${item.name}</h4>
+              <p class="text-xs text-[#A1A1AA] mt-1">${formatRupiah(item.price)}</p>
+              <div class="flex items-center gap-3 mt-3">
+                <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 border border-subtle text-xs hover:border-[#F5F5F5]">-</button>
+                <span class="text-xs">${item.qty}</span>
+                <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 border border-subtle text-xs hover:border-[#F5F5F5]">+</button>
+              </div>
             </div>
           </div>
-        </div>
-      `
+        `
         )
         .join('');
     }
@@ -413,41 +402,20 @@
       const drawer = document.getElementById('cart-drawer');
       const overlay = document.getElementById('cart-overlay');
       const isOpen = !drawer.classList.contains('translate-x-full');
-
       const shouldOpen = forceOpen !== null ? forceOpen : !isOpen;
-      if (shouldOpen) {
-        drawer.classList.remove('translate-x-full');
-        overlay.classList.remove('hidden');
-      } else {
-        drawer.classList.add('translate-x-full');
-        overlay.classList.add('hidden');
-      }
+      drawer.classList.toggle('translate-x-full', !shouldOpen);
+      overlay.classList.toggle('hidden', !shouldOpen);
     }
 
     function checkoutWhatsApp() {
-      if (cart.length === 0) {
-        alert('Keranjang kamu masih kosong.');
-        return;
-      }
-
-      const lines = cart.map(
-        (item, i) =>
-          `${i + 1}. ${item.name} (Size ${item.size}) x${item.qty} = ${formatRupiah(
-            item.price * item.qty
-          )}`
-      );
-      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-      const message = `Halo KALA, saya ingin pesan dari *SERIES 01: WALL OF FAME*:\n\n${lines.join(
-        '\n'
-      )}\n\n*Total: ${formatRupiah(total)}*\n\nMohon info ketersediaan & pengiriman.`;
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank');
+      if (cart.length === 0) return;
+      const lines = cart.map((i, n) => `${n + 1}. ${i.name} x${i.qty} = ${formatRupiah(i.price * i.qty)}`);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const message = `Halo CAPSLOG, saya ingin pesan:\n\n${lines.join('\n')}\n\nTotal: ${formatRupiah(total)}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
     }
 
-    // Inisialisasi
-    renderProducts();
+    renderInitial();
     updateCartUI();
   </script>
 </body>
